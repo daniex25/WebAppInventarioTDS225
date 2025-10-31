@@ -1,0 +1,98 @@
+﻿@model IEnumerable<WebAppInventarioTDS225.Models.Entidades.Responsable>
+
+    @* <h1>
+    Listado de Responsables
+    </h1> *@
+    <div class="card card-primary card-outline mb-4">
+        <div class="card-header">
+            @* <i data-lte-icon="collapse" class="bi bi-list"></i> *@
+        @* <button type="button" class="btn btn-tool dropdown-toggle" data-bs-toggle="dropdown">*@
+                 <i class="bi bi-wrench"></i> 
+               Listado de Responsables - VD
+            </button> 
+        </div>
+        <div class="card-body">
+        <table class="table table-hover table-bordered table-sm">
+            <thead>
+                <tr class="table-info">
+                    <th>
+                        <center>
+                            <strong>
+                                @Html.DisplayNameFor(model => model.IdResponsable)
+                            </strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>
+                                @Html.DisplayNameFor(model => model.Nombres)
+                            </strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>
+                                @Html.DisplayNameFor(model => model.Apellidos)
+                            </strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>
+                                @Html.DisplayNameFor(model => model.DNI)
+                            </strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>
+                                @Html.DisplayNameFor(model => model.Direccion)
+                            </strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>
+                                @Html.DisplayNameFor(model => model.Cargo)
+                            </strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>
+                                Opciones
+                            </strong>
+                        </center>
+                    </th>
+                </tr>
+            </thead>
+            @foreach (var item in ViewData["Listado"] as IList<WebAppInventarioTDS225.Models.Entidades.Responsable>)
+            {
+                <tr>
+                    <td align="center">@item.IdResponsable</td>
+                    <td align="center">@item.Nombres</td>
+                    <td align="center">@item.Apellidos</td>
+                    <td align="center">@item.DNI</td>
+                    <td align="center">@item.Direccion</td>
+                    <td align="center">@item.Cargo</td>
+                    <td>
+                        <a class="btn btn-primary btn-sm text-white" role="button">
+                            <i a class="bi bi-pencil-square"></i>
+                        </a>
+                        <a class="btn btn-warning btn-sm text-white" role="button">
+                            <i a class="bi bi-eye-fill"></i>
+                        </a>
+                        <a class="btn btn-danger btn-sm text-white" role="button">
+                            <i a class="bi bi-trash3-fill text-white"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+
+        </table>
+        <div class="card-footer">
+            Empresa de inventarios S.A.
+            <a href="" class="link-primary">Derechos Reservados "Empresa de Inventarios S.A."</a>
+        </div>
+        </div>
+    </div>

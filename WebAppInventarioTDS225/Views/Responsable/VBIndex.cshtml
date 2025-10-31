@@ -1,0 +1,87 @@
+﻿@model IEnumerable<WebAppInventarioTDS225.Models.Entidades.Responsable>
+
+<div class="card card-primary card-outline mb-4">
+    <div class="card-header">
+        @* <i data-lte-icon="collapse" class="bi bi-list"></i> *@
+        @* <button type="button" class="btn btn-tool dropdown-toggle" data-bs-toggle="dropdown"> *@
+        <i class="bi bi-wrench"></i>
+        Listado de Responsables - VB
+        </button>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-hover table-bordered table-sm">
+            <thead>
+                <tr class="table-danger">
+                    <th>
+                        <center>
+                            <strong>@Html.DisplayNameFor(item => item.IdResponsable)</strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>@Html.DisplayNameFor(item => item.Nombres)</strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>@Html.DisplayNameFor(item => item.Apellidos)</strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>@Html.DisplayNameFor(item => item.DNI)</strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>@Html.DisplayNameFor(item => item.Direccion)</strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>@Html.DisplayNameFor(item => item.Cargo)</strong>
+                        </center>
+                    </th>
+                    <th>
+                        <center>
+                            <strong>Opciones</strong>
+                        </center>
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in ViewBag.InformacionResp)
+                {
+                    <tr>
+                        <td align="center">@item.IdResponsable</td>
+                        <td align="center">@item.Nombres</td>
+                        <td align="center">@item.Apellidos</td>
+                        <td align="center">@item.DNI</td>
+                        <td align="center">@item.Direccion</td>
+                        <td align="center">@item.Cargo</td>
+                        <td align="center">
+                            <a class="btn btn-primary btn-sm text-white" role="button">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a class="btn btn-warning btn-sm text-white" role="button">
+                                <i class="bi bi-eye-fill"></i>
+                            </a>
+                            <a class="btn btn-danger btn-sm text-white" role="button">
+                                <i class="bi bi-trash3-fill text-white"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card-footer">
+        Empresa de inventarios S.A.
+        <a href="" class="link-primary">
+            Derechos Reservados "Empresa de Inventarios S.A."
+        </a>
+    </div>
+</div>
